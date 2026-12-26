@@ -13,7 +13,13 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const EVIDENCE_DIR = path.join(ROOT, 'evidence');
-const OUT_PATH = path.join(EVIDENCE_DIR, 'composite-probe.json');
+// FND-01 (DSH-6 review): re-verification must never rewrite the artifact it
+// verifies. Default output goes to a temp path; regenerating the committed
+// evidence is deliberate: `node evidence/probe.mjs --out evidence/composite-probe.json`.
+const outArgIdx = process.argv.indexOf('--out');
+const OUT_PATH = outArgIdx !== -1 && process.argv[outArgIdx + 1]
+  ? path.resolve(process.argv[outArgIdx + 1])
+  : path.join(os.tmpdir(), `dsh6-probe-${process.pid}.json`);
 const SERVER_PORT = 8765; // vite.config.ts proxies /api -> 127.0.0.1:8765
 const VITE_PORT = 5183;
 const FACTORY_ROOT = process.env.FACTORY_ROOT || path.join(os.homedir(), 'Work', 'software-factory');
