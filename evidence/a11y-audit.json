@@ -1,0 +1,538 @@
+{
+  "audit": "WCAG 2.1 AA contrast (computed relative-luminance ratios)",
+  "source": "src/index.css",
+  "thresholds": {
+    "text": 4.5,
+    "graphics": 3
+  },
+  "themes": {
+    "light": {
+      "pairs": [
+        {
+          "usage": "body text",
+          "fg": "--ink",
+          "bg": "--paper",
+          "fgHex": "#2b2118",
+          "bgHex": "#f7f1e5",
+          "ratio": 14,
+          "threshold": 4.5,
+          "pass": true
+        },
+        {
+          "usage": "card / table text",
+          "fg": "--ink",
+          "bg": "--surface",
+          "fgHex": "#2b2118",
+          "bgHex": "#fffefb",
+          "ratio": 15.61,
+          "threshold": 4.5,
+          "pass": true
+        },
+        {
+          "usage": "secondary labels, table headers, model + bar labels, note, empty state",
+          "fg": "--ink-soft",
+          "bg": "--surface",
+          "fgHex": "#5c5040",
+          "bgHex": "#fffefb",
+          "ratio": 7.78,
+          "threshold": 4.5,
+          "pass": true
+        },
+        {
+          "usage": "sort header text",
+          "fg": "--accent",
+          "bg": "--surface",
+          "fgHex": "#b23e02",
+          "bgHex": "#fffefb",
+          "ratio": 5.81,
+          "threshold": 4.5,
+          "pass": true
+        },
+        {
+          "usage": "error heading",
+          "fg": "--accent",
+          "bg": "--surface",
+          "fgHex": "#b23e02",
+          "bgHex": "#fffefb",
+          "ratio": 5.81,
+          "threshold": 4.5,
+          "pass": true
+        },
+        {
+          "usage": "error detail text",
+          "fg": "--ink",
+          "bg": "--surface",
+          "fgHex": "#2b2118",
+          "bgHex": "#fffefb",
+          "ratio": 15.61,
+          "threshold": 4.5,
+          "pass": true
+        },
+        {
+          "usage": "inactive scope button text",
+          "fg": "--ink",
+          "bg": "--surface",
+          "fgHex": "#2b2118",
+          "bgHex": "#fffefb",
+          "ratio": 15.61,
+          "threshold": 4.5,
+          "pass": true
+        },
+        {
+          "usage": "active scope button text",
+          "fg": "--accent-ink",
+          "bg": "--accent",
+          "fgHex": "#fff8f0",
+          "bgHex": "#b23e02",
+          "ratio": 5.56,
+          "threshold": 4.5,
+          "pass": true
+        },
+        {
+          "usage": "rounds + model-mix bars",
+          "fg": "--bar",
+          "bg": "--surface",
+          "fgHex": "#b23e02",
+          "bgHex": "#fffefb",
+          "ratio": 5.81,
+          "threshold": 3,
+          "pass": true
+        },
+        {
+          "usage": "escaped-defect + alternate mix bars",
+          "fg": "--bar-alt",
+          "bg": "--surface",
+          "fgHex": "#1a7f4e",
+          "bgHex": "#fffefb",
+          "ratio": 4.97,
+          "threshold": 3,
+          "pass": true
+        },
+        {
+          "usage": "focus ring (on cards / controls)",
+          "fg": "--accent",
+          "bg": "--surface",
+          "fgHex": "#b23e02",
+          "bgHex": "#fffefb",
+          "ratio": 5.81,
+          "threshold": 3,
+          "pass": true
+        },
+        {
+          "usage": "focus ring (page boundary)",
+          "fg": "--accent",
+          "bg": "--paper",
+          "fgHex": "#b23e02",
+          "bgHex": "#f7f1e5",
+          "ratio": 5.21,
+          "threshold": 3,
+          "pass": true
+        }
+      ],
+      "minTextRatio": 5.56,
+      "minGraphicsRatio": 4.97
+    },
+    "dark": {
+      "pairs": [
+        {
+          "usage": "body text",
+          "fg": "--ink",
+          "bg": "--paper",
+          "fgHex": "#f0e7d8",
+          "bgHex": "#191410",
+          "ratio": 14.91,
+          "threshold": 4.5,
+          "pass": true
+        },
+        {
+          "usage": "card / table text",
+          "fg": "--ink",
+          "bg": "--surface",
+          "fgHex": "#f0e7d8",
+          "bgHex": "#2a221b",
+          "ratio": 12.75,
+          "threshold": 4.5,
+          "pass": true
+        },
+        {
+          "usage": "secondary labels, table headers, model + bar labels, note, empty state",
+          "fg": "--ink-soft",
+          "bg": "--surface",
+          "fgHex": "#b3a68f",
+          "bgHex": "#2a221b",
+          "ratio": 6.53,
+          "threshold": 4.5,
+          "pass": true
+        },
+        {
+          "usage": "sort header text",
+          "fg": "--accent",
+          "bg": "--surface",
+          "fgHex": "#ff9254",
+          "bgHex": "#2a221b",
+          "ratio": 7.07,
+          "threshold": 4.5,
+          "pass": true
+        },
+        {
+          "usage": "error heading",
+          "fg": "--accent",
+          "bg": "--surface",
+          "fgHex": "#ff9254",
+          "bgHex": "#2a221b",
+          "ratio": 7.07,
+          "threshold": 4.5,
+          "pass": true
+        },
+        {
+          "usage": "error detail text",
+          "fg": "--ink",
+          "bg": "--surface",
+          "fgHex": "#f0e7d8",
+          "bgHex": "#2a221b",
+          "ratio": 12.75,
+          "threshold": 4.5,
+          "pass": true
+        },
+        {
+          "usage": "inactive scope button text",
+          "fg": "--ink",
+          "bg": "--surface",
+          "fgHex": "#f0e7d8",
+          "bgHex": "#2a221b",
+          "ratio": 12.75,
+          "threshold": 4.5,
+          "pass": true
+        },
+        {
+          "usage": "active scope button text",
+          "fg": "--accent-ink",
+          "bg": "--accent",
+          "fgHex": "#1a0e04",
+          "bgHex": "#ff9254",
+          "ratio": 8.56,
+          "threshold": 4.5,
+          "pass": true
+        },
+        {
+          "usage": "rounds + model-mix bars",
+          "fg": "--bar",
+          "bg": "--surface",
+          "fgHex": "#ff9254",
+          "bgHex": "#2a221b",
+          "ratio": 7.07,
+          "threshold": 3,
+          "pass": true
+        },
+        {
+          "usage": "escaped-defect + alternate mix bars",
+          "fg": "--bar-alt",
+          "bg": "--surface",
+          "fgHex": "#4ade80",
+          "bgHex": "#2a221b",
+          "ratio": 8.97,
+          "threshold": 3,
+          "pass": true
+        },
+        {
+          "usage": "focus ring (on cards / controls)",
+          "fg": "--accent",
+          "bg": "--surface",
+          "fgHex": "#ff9254",
+          "bgHex": "#2a221b",
+          "ratio": 7.07,
+          "threshold": 3,
+          "pass": true
+        },
+        {
+          "usage": "focus ring (page boundary)",
+          "fg": "--accent",
+          "bg": "--paper",
+          "fgHex": "#ff9254",
+          "bgHex": "#191410",
+          "ratio": 8.26,
+          "threshold": 3,
+          "pass": true
+        }
+      ],
+      "minTextRatio": 6.53,
+      "minGraphicsRatio": 7.07
+    }
+  },
+  "rules": [
+    {
+      "selector": "body",
+      "prop": "color",
+      "token": "--ink",
+      "declared": "var(--ink)",
+      "pass": true
+    },
+    {
+      "selector": "body",
+      "prop": "background",
+      "token": "--paper",
+      "declared": "var(--paper)",
+      "pass": true
+    },
+    {
+      "selector": ".dash-card",
+      "prop": "background",
+      "token": "--surface",
+      "declared": "var(--surface)",
+      "pass": true
+    },
+    {
+      "selector": ".dash-sub",
+      "prop": "color",
+      "token": "--ink-soft",
+      "declared": "var(--ink-soft)",
+      "pass": true
+    },
+    {
+      "selector": ".dash-stat-label",
+      "prop": "color",
+      "token": "--ink-soft",
+      "declared": "var(--ink-soft)",
+      "pass": true
+    },
+    {
+      "selector": ".dash-table th",
+      "prop": "color",
+      "token": "--ink-soft",
+      "declared": "var(--ink-soft)",
+      "pass": true
+    },
+    {
+      "selector": ".dash-model",
+      "prop": "color",
+      "token": "--ink-soft",
+      "declared": "var(--ink-soft)",
+      "pass": true
+    },
+    {
+      "selector": ".dash-bar-label",
+      "prop": "color",
+      "token": "--ink-soft",
+      "declared": "var(--ink-soft)",
+      "pass": true
+    },
+    {
+      "selector": ".dash-note",
+      "prop": "color",
+      "token": "--ink-soft",
+      "declared": "var(--ink-soft)",
+      "pass": true
+    },
+    {
+      "selector": ".dash-empty",
+      "prop": "color",
+      "token": "--ink-soft",
+      "declared": "var(--ink-soft)",
+      "pass": true
+    },
+    {
+      "selector": ".dash-sort",
+      "prop": "color",
+      "token": "--accent",
+      "declared": "var(--accent)",
+      "pass": true
+    },
+    {
+      "selector": ".dash-error strong",
+      "prop": "color",
+      "token": "--accent",
+      "declared": "var(--accent)",
+      "pass": true
+    },
+    {
+      "selector": ".dash-error p",
+      "prop": "color",
+      "token": "--ink",
+      "declared": "var(--ink)",
+      "pass": true
+    },
+    {
+      "selector": ".dash-filter",
+      "prop": "background",
+      "token": "--surface",
+      "declared": "var(--surface)",
+      "pass": true
+    },
+    {
+      "selector": ".dash-filter",
+      "prop": "color",
+      "token": "--ink",
+      "declared": "var(--ink)",
+      "pass": true
+    },
+    {
+      "selector": ".dash-filter[aria-pressed=\"true\"]",
+      "prop": "background",
+      "token": "--accent",
+      "declared": "var(--accent)",
+      "pass": true
+    },
+    {
+      "selector": ".dash-filter[aria-pressed=\"true\"]",
+      "prop": "color",
+      "token": "--accent-ink",
+      "declared": "var(--accent-ink)",
+      "pass": true
+    },
+    {
+      "selector": ".dash-bar",
+      "prop": "background",
+      "token": "--bar",
+      "declared": "var(--bar)",
+      "pass": true
+    },
+    {
+      "selector": ".dash-bar--defect",
+      "prop": "background",
+      "token": "--bar-alt",
+      "declared": "var(--bar-alt)",
+      "pass": true
+    },
+    {
+      "selector": ".dash-mix-bar",
+      "prop": "background",
+      "token": "--bar",
+      "declared": "var(--bar)",
+      "pass": true
+    },
+    {
+      "selector": ".dash-mix-bar--alt",
+      "prop": "background",
+      "token": "--bar-alt",
+      "declared": "var(--bar-alt)",
+      "pass": true
+    }
+  ],
+  "focusRings": {
+    "selectors": [
+      ".dash-filter:focus-visible",
+      ".dash-sort:focus-visible"
+    ],
+    "rules": [
+      {
+        "selector": ".dash-filter:focus-visible",
+        "outline": "2px solid var(--accent)",
+        "outlineOffset": "2px",
+        "widthPx": 2,
+        "style": "solid",
+        "color": "var(--accent)",
+        "pass": true
+      },
+      {
+        "selector": ".dash-sort:focus-visible",
+        "outline": "2px solid var(--accent)",
+        "outlineOffset": "2px",
+        "widthPx": 2,
+        "style": "solid",
+        "color": "var(--accent)",
+        "pass": true
+      }
+    ],
+    "themes": {
+      "light": {
+        "checks": [
+          {
+            "selector": ".dash-filter:focus-visible",
+            "colorHex": "#b23e02",
+            "background": "--surface",
+            "bgHex": "#fffefb",
+            "ratio": 5.81,
+            "threshold": 3,
+            "pass": true
+          },
+          {
+            "selector": ".dash-filter:focus-visible",
+            "colorHex": "#b23e02",
+            "background": "--paper",
+            "bgHex": "#f7f1e5",
+            "ratio": 5.21,
+            "threshold": 3,
+            "pass": true
+          },
+          {
+            "selector": ".dash-sort:focus-visible",
+            "colorHex": "#b23e02",
+            "background": "--surface",
+            "bgHex": "#fffefb",
+            "ratio": 5.81,
+            "threshold": 3,
+            "pass": true
+          },
+          {
+            "selector": ".dash-sort:focus-visible",
+            "colorHex": "#b23e02",
+            "background": "--paper",
+            "bgHex": "#f7f1e5",
+            "ratio": 5.21,
+            "threshold": 3,
+            "pass": true
+          }
+        ],
+        "pass": true
+      },
+      "dark": {
+        "checks": [
+          {
+            "selector": ".dash-filter:focus-visible",
+            "colorHex": "#ff9254",
+            "background": "--surface",
+            "bgHex": "#2a221b",
+            "ratio": 7.07,
+            "threshold": 3,
+            "pass": true
+          },
+          {
+            "selector": ".dash-filter:focus-visible",
+            "colorHex": "#ff9254",
+            "background": "--paper",
+            "bgHex": "#191410",
+            "ratio": 8.26,
+            "threshold": 3,
+            "pass": true
+          },
+          {
+            "selector": ".dash-sort:focus-visible",
+            "colorHex": "#ff9254",
+            "background": "--surface",
+            "bgHex": "#2a221b",
+            "ratio": 7.07,
+            "threshold": 3,
+            "pass": true
+          },
+          {
+            "selector": ".dash-sort:focus-visible",
+            "colorHex": "#ff9254",
+            "background": "--paper",
+            "bgHex": "#191410",
+            "ratio": 8.26,
+            "threshold": 3,
+            "pass": true
+          }
+        ],
+        "pass": true
+      }
+    },
+    "bothThemesPass": true
+  },
+  "pressedScopeNonColorCue": {
+    "selector": ".dash-filter[aria-pressed=\"true\"]",
+    "font_weight": "700",
+    "text_decoration": null,
+    "non_color_cues": [
+      "font-weight: 700"
+    ],
+    "pass": true
+  },
+  "failures": [],
+  "summary": {
+    "themePairs": 24,
+    "failedChecks": 0,
+    "success": true
+  },
+  "success": true
+}

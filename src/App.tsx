@@ -76,12 +76,12 @@ export default function App() {
       {loading ? (
         <div className="dash-card">
           <h1 className="dash-title">Factory dashboard</h1>
-          <p className="dash-empty">Loading factory data…</p>
+          <p className="dash-empty" role="status">Loading factory data…</p>
         </div>
       ) : stories.length === 0 ? (
         <div className="dash-card">
           <h1 className="dash-title">Factory dashboard</h1>
-          <p className="dash-empty">No story data in this scope yet.</p>
+          <p className="dash-empty" role="status">No story data in this scope yet.</p>
         </div>
       ) : (
         <>

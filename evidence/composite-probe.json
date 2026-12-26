@@ -1,0 +1,200 @@
+{
+  "story": "DSH-6",
+  "probe": "composite end-to-end: real server.py + Vite dev proxy + scratch corrupt/empty root",
+  "factory_root": "$HOME/Work/software-factory",
+  "real_server": {
+    "port": 8765,
+    "base": "http://127.0.0.1:8765"
+  },
+  "dev_proxy": {
+    "port": 5183,
+    "base": "http://127.0.0.1:5183"
+  },
+  "real_render_probe": {
+    "exit": 0,
+    "summary": "Tests  1 passed | 6 skipped (7)"
+  },
+  "scratch_probes": {
+    "runs": [
+      "corrupt-run",
+      "empty-run",
+      "good-run"
+    ],
+    "corrupt": {
+      "status": 200,
+      "error": "runs/corrupt-run/ledger.jsonl: Expecting ',' delimiter: line 1 column 19 (char 18)"
+    },
+    "good_rows": 110,
+    "empty_rows": 0,
+    "findings_rows": 142
+  },
+  "real_data": {
+    "runs": [
+      "ftr-bko",
+      "mie-094",
+      "prod-1",
+      "skel-2",
+      "skel-5",
+      "todo-control",
+      "todo-demo"
+    ],
+    "ledger_rows": {
+      "ftr-bko": 212,
+      "mie-094": 45,
+      "prod-1": 110,
+      "skel-2": 7,
+      "skel-5": 5,
+      "todo-control": 16,
+      "todo-demo": 122
+    },
+    "findings_rows": 142,
+    "read_only": {
+      "before_sha256": "0e3f080b473859bee1a6c3ca4b93d04b5acb34d13ae6fabced126ebdef196c14",
+      "after_sha256": "0e3f080b473859bee1a6c3ca4b93d04b5acb34d13ae6fabced126ebdef196c14",
+      "unchanged": true
+    }
+  },
+  "checks": [
+    {
+      "name": "real factory data present (runs + findings)",
+      "pass": true,
+      "detail": {
+        "files": 8
+      }
+    },
+    {
+      "name": "GET /api/runs returns discovered real runs",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "runs": [
+          "ftr-bko",
+          "mie-094",
+          "prod-1",
+          "skel-2",
+          "skel-5",
+          "todo-control",
+          "todo-demo"
+        ]
+      }
+    },
+    {
+      "name": "GET /api/ledger?run=<id> returns row arrays for every real run",
+      "pass": true,
+      "detail": {
+        "ftr-bko": 212,
+        "mie-094": 45,
+        "prod-1": 110,
+        "skel-2": 7,
+        "skel-5": 5,
+        "todo-control": 16,
+        "todo-demo": 122
+      }
+    },
+    {
+      "name": "GET /api/findings returns findings rows (includes escaped defects)",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "rows": 142
+      }
+    },
+    {
+      "name": "non-GET is refused 405 with Allow: GET",
+      "pass": true,
+      "detail": {
+        "status": 405,
+        "allow": "GET"
+      }
+    },
+    {
+      "name": "dev server serves the built-app entry HTML",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "bytes": 528
+      }
+    },
+    {
+      "name": "dev proxy /api/runs matches direct real server",
+      "pass": true,
+      "detail": {
+        "runs": [
+          "ftr-bko",
+          "mie-094",
+          "prod-1",
+          "skel-2",
+          "skel-5",
+          "todo-control",
+          "todo-demo"
+        ]
+      }
+    },
+    {
+      "name": "dev proxy /api/ledger?run=prod-1 matches direct real server",
+      "pass": true,
+      "detail": {
+        "rows": 110
+      }
+    },
+    {
+      "name": "dev proxy /api/findings matches direct real server",
+      "pass": true,
+      "detail": {
+        "rows": 142
+      }
+    },
+    {
+      "name": "REAL_PROBE: composite renders real runs and recomputes on scope change (via dev proxy)",
+      "pass": true,
+      "detail": {
+        "exit": 0,
+        "summary": "Tests  1 passed | 6 skipped (7)",
+        "tail": " Test Files  1 passed (1)\n      Tests  1 passed | 6 skipped (7)\n   Start at  12:56:13\n   Duration  778ms (tests 43%, environment 41%, import 7%, setup 6%, transform 2%, worker 1%)"
+      }
+    },
+    {
+      "name": "scratch root discovers good/corrupt/empty runs",
+      "pass": true,
+      "detail": {
+        "runs": [
+          "corrupt-run",
+          "empty-run",
+          "good-run"
+        ]
+      }
+    },
+    {
+      "name": "corrupt ledger yields 200 {error: \"<file>: <reason>\"} naming file + reason",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "error": "runs/corrupt-run/ledger.jsonl: Expecting ',' delimiter: line 1 column 19 (char 18)"
+      }
+    },
+    {
+      "name": "other scratch sources still return rows (good ledger + findings) while empty run returns []",
+      "pass": true,
+      "detail": {
+        "good_rows": 110,
+        "empty_rows": 0,
+        "findings_rows": 142
+      }
+    },
+    {
+      "name": "real factory state byte-identical before/after probes (read-only)",
+      "pass": true,
+      "detail": {
+        "before": "0e3f080b473859bee1a6c3ca4b93d04b5acb34d13ae6fabced126ebdef196c14",
+        "after": "0e3f080b473859bee1a6c3ca4b93d04b5acb34d13ae6fabced126ebdef196c14",
+        "files": 8
+      }
+    }
+  ],
+  "success": true,
+  "summary": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0
+  }
+}
